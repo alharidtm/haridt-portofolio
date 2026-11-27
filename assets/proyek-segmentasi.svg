@@ -1,22 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" width="800" height="432" role="img" aria-labelledby="title-segmentasi">
+  <title id="title-segmentasi">Ilustrasi segmentasi pelanggan dalam tiga kelompok data</title>
   <defs>
-    <linearGradient id="bg" x1="70" y1="30" x2="890" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#171735"/><stop offset="1" stop-color="#292748"/></linearGradient>
-    <linearGradient id="gold" x1="173" y1="110" x2="514" y2="405" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE768"/><stop offset="1" stop-color="#F1B900"/></linearGradient>
+    <pattern id="grid-editorial-segmentasi" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#18201C" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
   </defs>
-  <rect width="960" height="520" rx="22" fill="url(#bg)"/>
-  <path d="M0 420c164-82 230-37 367-97s244-186 593-105v302H0V420Z" fill="#FFD21F" fill-opacity=".035"/>
-  <rect x="46" y="44" width="868" height="432" rx="16" stroke="#fff" stroke-opacity=".12"/>
-  <text x="84" y="98" fill="#FFD21F" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="3">CUSTOMER SEGMENTS</text>
-  <text x="84" y="132" fill="#B7B7CB" font-family="Arial,sans-serif" font-size="18">Pola pelanggan dalam beberapa kelompok</text>
-  <path d="M480 268 303 203m177 65 177-65m-177 65v115" stroke="#fff" stroke-opacity=".23" stroke-width="3" stroke-dasharray="8 10"/>
-  <circle cx="480" cy="268" r="53" fill="#FFD21F" fill-opacity=".12" stroke="#FFD21F" stroke-width="3"/>
-  <circle cx="480" cy="249" r="13" fill="#FFD21F"/><path d="M452 291c4-18 15-27 28-27s24 9 28 27" stroke="#FFD21F" stroke-width="8" stroke-linecap="round"/>
-  <g fill="url(#gold)">
-    <circle cx="235" cy="185" r="10"/><circle cx="272" cy="208" r="8"/><circle cx="302" cy="176" r="7"/><circle cx="225" cy="226" r="7"/><circle cx="268" cy="247" r="10"/><circle cx="316" cy="222" r="9"/>
-    <circle cx="652" cy="185" r="10"/><circle cx="691" cy="205" r="8"/><circle cx="728" cy="177" r="7"/><circle cx="650" cy="227" r="7"/><circle cx="698" cy="246" r="10"/><circle cx="744" cy="219" r="9"/>
-    <circle cx="437" cy="396" r="10"/><circle cx="475" cy="411" r="8"/><circle cx="518" cy="391" r="7"/><circle cx="455" cy="438" r="7"/><circle cx="502" cy="435" r="10"/>
+
+  
+  <rect width="800" height="432" fill="#F3EFE8" />
+  <rect width="800" height="432" fill="url(#grid-editorial-segmentasi)" />
+
+  
+  <g stroke="#18201C" stroke-opacity="0.26" stroke-width="2" stroke-dasharray="6 6">
+    <line x1="400" y1="204" x2="254" y2="152" />
+    <line x1="400" y1="204" x2="546" y2="152" />
+    <line x1="400" y1="204" x2="400" y2="334" />
   </g>
-  <circle cx="235" cy="185" r="28" stroke="#FFD21F" stroke-opacity=".32"/><circle cx="691" cy="205" r="28" stroke="#FFD21F" stroke-opacity=".32"/><circle cx="475" cy="411" r="28" stroke="#FFD21F" stroke-opacity=".32"/>
-  <rect x="94" y="355" width="116" height="44" rx="22" fill="#FFD21F" fill-opacity=".12"/><text x="119" y="383" fill="#FFE768" font-family="Arial,sans-serif" font-size="16">SEGMENT A</text>
-  <rect x="750" y="355" width="116" height="44" rx="22" fill="#FFD21F" fill-opacity=".12"/><text x="775" y="383" fill="#FFE768" font-family="Arial,sans-serif" font-size="16">SEGMENT B</text>
+
+  
+  <g transform="translate(232, 152)">
+    <circle cx="-18" cy="-14" r="32" fill="#1B5E43" fill-opacity="0.06" stroke="#1B5E43" stroke-width="1.5" stroke-dasharray="4 4" />
+    <circle cx="-18" cy="-14" r="8.5" fill="#1B5E43" />
+    <circle cx="-28" cy="14" r="6" fill="#1B5E43" fill-opacity="0.8" />
+    <circle cx="8" cy="18" r="8" fill="#1B5E43" />
+    <circle cx="14" cy="-6" r="6.5" fill="#1B5E43" fill-opacity="0.85" />
+    <circle cx="34" cy="10" r="8.5" fill="#1B5E43" />
+    <circle cx="30" cy="-24" r="6" fill="#1B5E43" fill-opacity="0.75" />
+  </g>
+
+  
+  <g transform="translate(568, 152)">
+    <circle cx="10" cy="-10" r="32" fill="#1E3A5F" fill-opacity="0.06" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4 4" />
+    <circle cx="10" cy="-10" r="8.5" fill="#1E3A5F" />
+    <circle cx="-26" cy="-16" r="8.5" fill="#1E3A5F" />
+    <circle cx="-24" cy="12" r="6.5" fill="#1E3A5F" fill-opacity="0.8" />
+    <circle cx="14" cy="20" r="8" fill="#1E3A5F" />
+    <circle cx="42" cy="6" r="8.5" fill="#1E3A5F" />
+    <circle cx="34" cy="-24" r="6" fill="#1E3A5F" fill-opacity="0.75" />
+  </g>
+
+  
+  <g transform="translate(400, 344)">
+    <circle cx="0" cy="-8" r="30" fill="#B4532A" fill-opacity="0.07" stroke="#B4532A" stroke-width="1.5" stroke-dasharray="4 4" />
+    <circle cx="0" cy="-8" r="8" fill="#B4532A" />
+    <circle cx="-36" cy="-14" r="8.5" fill="#B4532A" />
+    <circle cx="-18" cy="18" r="6.5" fill="#B4532A" fill-opacity="0.8" />
+    <circle cx="22" cy="18" r="8.5" fill="#B4532A" />
+    <circle cx="32" cy="-22" r="6" fill="#B4532A" fill-opacity="0.8" />
+  </g>
+
+  
+  <g transform="translate(400, 204)">
+    <circle r="54" fill="#FAF8F5" stroke="#1B5E43" stroke-width="2.5" />
+    <circle r="46" fill="#1B5E43" fill-opacity="0.06" />
+    <circle cx="0" cy="-10" r="10.5" fill="#1B5E43" />
+    <path d="M-21 20 C-21 6, -10 0, 0 0 C10 0, 21 6, 21 20" fill="none" stroke="#1B5E43" stroke-width="4.5" stroke-linecap="round" />
+  </g>
 </svg>
