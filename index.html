@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portofolio - Al Haridt Mahmudi | Analis Data & Statistik</title>
+    <meta name="description" content="Portofolio Al Haridt Mahmudi, lulusan Statistika dan analis data yang berfokus pada analisis, pemodelan, dan pelaporan berbasis data.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +17,10 @@
             <a class="logo" href="#beranda" aria-label="Al Haridt Mahmudi - Beranda">
                 <img src="images/foto-profil.png" alt="">
             </a>
-            <ul class="nav-links">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Buka menu navigasi">
+                <span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#beranda">Beranda</a></li>
                 <li><a href="#tentang">Tentang</a></li>
                 <li><a href="#keahlian">Keahlian</a></li>
@@ -45,7 +52,7 @@
                     <button class="foto-carousel-dot is-active" type="button" aria-label="Tampilkan foto 1" aria-pressed="true"></button>
                     <button class="foto-carousel-dot" type="button" aria-label="Tampilkan foto 2" aria-pressed="false"></button>
                 </div>
-                <span class="foto-carousel-count" aria-live="polite">01 / 02</span>
+                <span class="foto-carousel-count" aria-live="polite">Foto 1 dari 2</span>
                 <button class="foto-carousel-arrow" type="button" data-direction="1" aria-label="Lihat foto berikutnya">→</button>
             </div>
         </div>
@@ -57,6 +64,20 @@
             <a href="#proyek" class="btn">Jelajahi Proyek <span aria-hidden="true">↗</span></a>
             <a href="#kontak" class="btn btn-sekunder">Hubungi Saya</a>
         </div>
+        <div class="hero-metrik" aria-label="Sorotan profil">
+            <article class="metrik-item">
+                <span class="metrik-angka">3.7 <small>/ 4.0</small></span>
+                <span class="metrik-label">IPK Statistika</span>
+            </article>
+            <article class="metrik-item">
+                <span class="metrik-angka">98,37%</span>
+                <span class="metrik-label">Akurasi model klasifikasi</span>
+            </article>
+            <article class="metrik-item">
+                <span class="metrik-angka">4</span>
+                <span class="metrik-label">Proyek analisis data</span>
+            </article>
+        </div>
       </div>
     </section>
 
@@ -65,7 +86,7 @@
         <div class="container">
             <h2>Tentang Saya</h2>
             <div class="tentang-konten">
-                <p>Lulusan Statistika dengan pengalaman magang dalam pengolahan data dan pelaporan; terbiasa menggunakan Excel, R, dan Python untuk mendukung analisis bisnis. Fokus pada penyediaan solusi berbasis data untuk efisiensi bisnis dan standar keamanan operasional. Berpengalaman dalam administrasi data dan pelaporan dengan fokus pada ketelitian, ketepatan waktu, dan dukungan operasional, saya bertekad untuk memberikan nilai tambah bagi perusahaan melalui ketelitian analisis dan integritas kerja yang tinggi.</p>
+                <p>Saya lulusan Statistika dengan pengalaman magang dalam pengolahan data dan pelaporan. Terbiasa menggunakan Excel, R, dan Python untuk mendukung analisis bisnis, menyiapkan data yang tertata, serta menyajikan temuan dengan jelas dan tepat waktu. Saya berfokus pada analisis yang teliti dan pelaporan berbasis data untuk mendukung efisiensi bisnis, kebutuhan operasional, dan kebijakan publik, dengan tetap memperhatikan standar keamanan dan integritas kerja.</p>
             </div>
         </div>
     </section>
@@ -78,25 +99,25 @@
                 <div class="keahlian-card">
                     <h3><svg class="ikon-kartu" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg>Pemrograman & Analisis Data</h3>
                     <ul>
-                        <li><strong>Python</strong>: Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</li>
-                        <li><strong>R</strong>: Pengolahan data, analisis statistik, visualisasi lanjutan</li>
-                        <li><strong>SQL</strong>: Mengambil, menggabungkan, dan mengolah data menggunakan query serta agregasi.</li>
+                        <li><strong>Python</strong>: Mengolah, menganalisis, dan memvisualisasikan data dengan Pandas, NumPy, Matplotlib, Seaborn, dan Scikit-learn.</li>
+                        <li><strong>R</strong>: Mengolah data, menjalankan analisis statistik, dan menyusun visualisasi.</li>
+                        <li><strong>SQL</strong>: Mengambil, menggabungkan, dan meringkas data dengan query dan agregasi.</li>
                     </ul>
                 </div>
                 <div class="keahlian-card">
                     <h3><svg class="ikon-kartu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>Statistik & Pembelajaran Mesin</h3>
                     <ul>
-                        <li><strong>SPSS</strong>: Uji hipotesis, regresi, analisis deskriptif & inferensial</li>
-                        <li><strong>Machine Learning</strong>: Klasifikasi, regresi, pengelompokan, data mining</li>
-                        <li><strong>Analisis Data Eksploratif</strong>: Eksplorasi dan visualisasi data untuk mengidentifikasi pola dan tendensi</li>
+                        <li><strong>SPSS</strong>: Menjalankan uji hipotesis, regresi, serta analisis deskriptif dan inferensial.</li>
+                        <li><strong>Machine Learning</strong>: Membangun analisis klasifikasi, regresi, pengelompokan, dan data mining.</li>
+                        <li><strong>Analisis Data Eksploratif</strong>: Menelusuri pola dan kecenderungan melalui eksplorasi serta visualisasi data.</li>
                     </ul>
                 </div>
                 <div class="keahlian-card">
                     <h3><svg class="ikon-kartu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5m6-11V20"/></svg>Visualisasi & Sistem Informasi Geografis</h3>
                     <ul>
-                        <li><strong>Tableau</strong>: Pembuatan dasbor interaktif & laporan visual</li>
-                        <li><strong>QGIS</strong>: Pengolahan data spasial, pemetaan, analisis geografis</li>
-                        <li><strong>Microsoft Excel</strong>: Penyajian hasil analisis yang jelas</li>
+                        <li><strong>Tableau</strong>: Menyajikan temuan melalui dasbor interaktif dan laporan visual.</li>
+                        <li><strong>QGIS</strong>: Mengolah data spasial, menyusun peta, dan menjalankan analisis geografis.</li>
+                        <li><strong>Microsoft Excel</strong>: Mengolah data dan menyajikan hasil analisis secara terstruktur.</li>
                     </ul>
                 </div>
             </div>
@@ -107,46 +128,51 @@
     <section id="proyek" class="section">
         <div class="container">
             <h2>Proyek Analisis Data</h2>
+            <div class="proyek-filter" role="group" aria-label="Filter kategori proyek">
+                <button class="filter-button is-active" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+                <button class="filter-button" type="button" data-filter="clustering-association" aria-pressed="false">Clustering &amp; Association</button>
+                <button class="filter-button" type="button" data-filter="regresi-klasifikasi" aria-pressed="false">Regresi &amp; Klasifikasi</button>
+            </div>
 
-            <div class="proyek-card">
+            <article class="proyek-card" data-category="clustering-association">
                 <img class="proyek-cover" src="assets/proyek-segmentasi.svg" alt="Ilustrasi segmentasi pelanggan dalam tiga kelompok data">
                 <h3><svg class="ikon-proyek" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zm13-6a4 4 0 0 1 5 4v2h-3"/></svg>Segmentasi Pelanggan dengan Clustering</h3>
                 <div class="proyek-tags" aria-label="Topik proyek"><span>Clustering</span><span>Segmentasi</span><span>Data penjualan</span></div>
                 <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8m-8 4h8m-8 4h5"/></svg>Deskripsi:</strong> Proyek ini mengelompokkan pelanggan berdasarkan data penjualan untuk mengidentifikasi segmen dengan karakteristik yang serupa. Hasil segmentasi membantu memberikan gambaran pola pelanggan sebagai dasar untuk menyusun strategi pemasaran dan layanan yang lebih tepat sasaran.</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode:</strong> Clustering, eksplorasi dan visualisasi data</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3m-8 5h8"/></svg>Fokus:</strong> Segmentasi pelanggan dan interpretasi karakteristik tiap kelompok</p>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode &amp; alat:</strong> Clustering, eksplorasi dan visualisasi data.</p>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3m-8 5h8"/></svg>Hasil/temuan utama:</strong> Segmentasi memperlihatkan kelompok pelanggan dengan karakteristik serupa sebagai dasar strategi pemasaran dan layanan yang lebih tepat sasaran.</p>
                 <a href="https://clustering-data-sale-customer.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-proyek"><svg class="ikon-tautan" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>Lihat Hasil Proyek</a>
-            </div>
+            </article>
 
-            <div class="proyek-card">
+            <article class="proyek-card" data-category="clustering-association">
                 <img class="proyek-cover" src="assets/proyek-association.svg" alt="Ilustrasi pola keterkaitan produk dalam analisis keranjang belanja">
                 <h3><svg class="ikon-proyek" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="m10 10 2 2 3-3"/></svg>Analisis Keranjang Belanja dengan Association Rule</h3>
                 <div class="proyek-tags" aria-label="Topik proyek"><span>Market basket</span><span>Association rule</span><span>Pola transaksi</span></div>
                 <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8m-8 4h8m-8 4h5"/></svg>Deskripsi:</strong> Proyek ini menganalisis data transaksi menggunakan pendekatan Market Basket Analysis untuk menemukan pola keterkaitan antarproduk yang dibeli bersama. Temuan aturan asosiasi dapat dimanfaatkan sebagai bahan pertimbangan dalam penataan produk, promosi, dan rekomendasi produk.</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode:</strong> Market Basket Analysis dan Association Rule Mining</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3m-8 5h8"/></svg>Fokus:</strong> Identifikasi kombinasi produk dan interpretasi aturan asosiasi</p>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode &amp; alat:</strong> Market Basket Analysis dan Association Rule Mining.</p>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3m-8 5h8"/></svg>Hasil/temuan utama:</strong> Aturan asosiasi menunjukkan kombinasi produk yang kerap dibeli bersama, untuk pertimbangan penataan, promosi, dan rekomendasi produk.</p>
                 <a href="https://association-rule-data-market-basket.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-proyek"><svg class="ikon-tautan" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>Lihat Hasil Proyek</a>
-            </div>
+            </article>
 
-            <div class="proyek-card">
+            <article class="proyek-card" data-category="regresi-klasifikasi">
                 <img class="proyek-cover" src="assets/proyek-pendapatan.svg" alt="Ilustrasi tren pendapatan per kapita dan garis prediksi">
                 <h3><svg class="ikon-proyek" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m6 15 4-4 3 2 6-7"/><path d="M15 6h4v4"/></svg>Prediksi Pendapatan Per Kapita</h3>
                 <div class="proyek-tags" aria-label="Topik proyek"><span>Regresi</span><span>Prediksi</span><span>Python</span></div>
                 <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8m-8 4h8m-8 4h5"/></svg>Deskripsi:</strong> Proyek analisis statistik untuk mempelajari dan memprediksi pendapatan per kapita di masa mendatang. Menghasilkan wawasan yang dapat mendukung penyusunan kebijakan ekonomi dan pembangunan daerah.</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode:</strong> Analisis Regresi, Interpretasi Hasil Statistik, Prediksi</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3m-8 5h8"/></svg>Alat:</strong> Software Statistik (Python), Pengolahan Data Sekunder, Publikasi Web</p>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode &amp; alat:</strong> Analisis regresi, interpretasi statistik, dan prediksi menggunakan Python serta data sekunder.</p>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3m-8 5h8"/></svg>Hasil/temuan utama:</strong> Proyeksi pendapatan per kapita memberi wawasan untuk mendukung penyusunan kebijakan ekonomi dan pembangunan daerah.</p>
                 <a href="https://github.com/alharidtm/project-income-percapita/blob/main/projek_percapita_income.ipynb" target="_blank" rel="noopener noreferrer" class="link-proyek"><svg class="ikon-tautan" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>Lihat Hasil Proyek</a>
-            </div>
+            </article>
 
-            <div class="proyek-card">
+            <article class="proyek-card" data-category="regresi-klasifikasi">
                 <img class="proyek-cover" src="assets/proyek-outlier.svg" alt="Ilustrasi sebaran data kesejahteraan dengan titik pencilan">
                 <h3><svg class="ikon-proyek" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16"/><circle cx="8" cy="14" r="1.5"/><circle cx="12" cy="11" r="1.5"/><circle cx="16" cy="14" r="1.5"/><circle cx="19" cy="6" r="2"/><path d="m18 5 2 2m0-2-2 2"/></svg>Deteksi Outlier Kesejahteraan Rumah Tangga di Aceh</h3>
                 <div class="proyek-tags" aria-label="Topik proyek"><span>K-Medoids</span><span>Deteksi outlier</span><span>Decision tree</span></div>
                 <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8m-8 4h8m-8 4h5"/></svg>Deskripsi:</strong> Penelitian ini memperbaiki kategori kesejahteraan dan mendeteksi outlier pada data rumah tangga di kota-kota Aceh.</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode:</strong> Clustering K-Modes dan K-Medoids, serta klasifikasi Decision Tree</p>
-                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>Hasil:</strong> K-Medoids mencapai akurasi perbaikan kategori 96,17% dan mendeteksi 2.326 outlier dari 60.744 data. Decision Tree mencapai akurasi klasifikasi 98,37% setelah data diperbaiki dan dibersihkan.</p>
-                <a href="https://shorturl.at/OvLG4" target="_blank" rel="noopener noreferrer" class="link-proyek"><svg class="ikon-tautan" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>Lihat Tugas Akhir</a>
-            </div>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m7-14H9.5a3.5 3.5 0 0 0 0 7H15a3.5 3.5 0 0 1 0 7H5"/></svg>Metode &amp; alat:</strong> Clustering K-Modes dan K-Medoids serta klasifikasi Decision Tree.</p>
+                <p><strong><svg class="ikon-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>Hasil/temuan utama:</strong> K-Medoids mencapai akurasi perbaikan kategori 96,17% dan mendeteksi 2.326 outlier dari 60.744 data. Decision Tree mencapai akurasi klasifikasi 98,37% setelah data diperbaiki dan dibersihkan.</p>
+                <a href="https://shorturl.at/OvLG4" target="_blank" rel="noopener noreferrer" class="link-proyek" aria-label="Buka tautan tugas akhir (shorturl.at/OvLG4)"><svg class="ikon-tautan" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>Lihat Tugas Akhir <span class="tautan-catatan">(tautan pendek shorturl.at)</span></a>
+            </article>
         </div>
     </section>
 
@@ -214,6 +240,13 @@
             </div>
         </div>
     </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Al Haridt Mahmudi <span aria-hidden="true">·</span> Analis Data &amp; Statistik</p>
+            <a href="#beranda">Kembali ke atas ↑</a>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>

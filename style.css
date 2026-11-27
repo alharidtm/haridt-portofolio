@@ -1,13 +1,15 @@
 :root {
-    color-scheme: dark;
-    --ink: #eef6f1;
-    --muted: #9aaca2;
-    --accent: #7dffb2;
-    --accent-strong: #38d985;
-    --canvas: #07110e;
-    --surface: #0d1b15;
-    --surface-raised: #12251b;
-    --line: rgba(193, 232, 207, 0.16);
+    color-scheme: light;
+    --ink: #18201c;
+    --muted: #4a5750;
+    --accent: #1b5e43;
+    --accent-dark: #154832;
+    --canvas: #faf8f5;
+    --surface: #fffdfa;
+    --surface-soft: #f3efe8;
+    --line: rgba(24, 32, 28, 0.14);
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "DM Sans", Inter, "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -18,20 +20,14 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 88px;
 }
 
 body {
     overflow-x: hidden;
-    background-color: var(--canvas);
-    background-image:
-        linear-gradient(115deg, rgba(5, 15, 12, 0.88), rgba(5, 15, 12, 0.76)),
-        url("images/BG.png");
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
+    background: var(--canvas);
     color: var(--ink);
-    font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    font-family: var(--sans);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
 }
@@ -40,9 +36,10 @@ a {
     color: inherit;
 }
 
-a:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 4px;
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #8a5a21;
+    outline-offset: 3px;
 }
 
 .container {
@@ -53,22 +50,19 @@ a:focus-visible {
 .navbar {
     position: fixed;
     z-index: 10;
-    top: 0;
-    right: 0;
-    left: 0;
-    display: flex;
-    width: 100%;
-    min-height: 76px;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 1px solid rgba(193, 232, 207, 0.12);
-    background: rgba(5, 15, 11, 0.68);
-    backdrop-filter: blur(14px);
+    inset: 0 0 auto;
+    border-bottom: 1px solid transparent;
+    background: rgba(250, 248, 245, 0.97);
+    transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.navbar.is-scrolled {
+    border-color: var(--line);
+    box-shadow: 0 4px 16px rgba(24, 32, 28, 0.07);
 }
 
 .navbar .container {
     display: flex;
-    position: relative;
     width: min(92%, 1240px);
     min-height: 76px;
     align-items: center;
@@ -77,21 +71,14 @@ a:focus-visible {
 }
 
 .logo {
-    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
     flex: 0 0 auto;
-    width: 42px;
-    height: 42px;
     overflow: hidden;
-    border: 1px solid rgba(125, 255, 178, 0.72);
+    border: 1px solid var(--line);
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: 0 0 18px rgba(125, 255, 178, 0.22);
-    transition: box-shadow 180ms ease, scale 180ms ease;
-}
-
-.logo:hover {
-    box-shadow: 0 0 26px rgba(125, 255, 178, 0.5);
-    scale: 1.06;
 }
 
 .logo img {
@@ -104,175 +91,112 @@ a:focus-visible {
 
 .nav-links {
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.35rem 1.15rem;
+    gap: 0.25rem 1rem;
     list-style: none;
-}
-
-.nav-links a[href="#beranda"] {
-    width: auto;
-    height: auto;
-    border: 0;
-    font-size: 0.68rem;
 }
 
 .nav-links a {
     display: block;
-    padding: 0.45rem 0.3rem;
-    color: #b7c9be;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    padding: 0.65rem 0.1rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
     text-decoration: none;
-    text-transform: uppercase;
     white-space: nowrap;
-    transition: color 180ms ease, text-shadow 180ms ease;
+    transition: color 180ms ease;
 }
 
 .nav-links a:hover {
     color: var(--accent);
-    text-shadow: 0 0 14px rgba(125, 255, 178, 0.65);
+}
+
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink);
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 19px;
+    height: 2px;
+    background: currentColor;
 }
 
 .section {
-    padding: clamp(4rem, 8vw, 6.5rem) 0;
+    padding: clamp(4.25rem, 8vw, 6.5rem) 0;
 }
 
 .bg-abu {
-    background: rgba(5, 18, 12, 0.56);
+    background: var(--surface-soft);
 }
 
 h2 {
-    margin-bottom: 2rem;
-    color: var(--accent);
-    font-size: clamp(1.65rem, 3vw, 2.2rem);
-    font-weight: 800;
+    margin-bottom: 1.7rem;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
     letter-spacing: -0.035em;
-    line-height: 1.2;
-    text-transform: uppercase;
-}
-
-h2::before {
-    display: table;
-    margin-bottom: 0.9rem;
-    padding: 0.12rem 0.55rem;
-    border: 0;
-    border-radius: 0;
-    color: var(--accent);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: none;
-}
-
-#tentang h2::before {
-    content: "01 / Tentang Saya";
-}
-
-#keahlian h2::before {
-    content: "02 / Keahlian";
-}
-
-#proyek h2::before {
-    content: "03 / Karya Pilihan";
-}
-
-#pengalaman h2::before {
-    content: "04 / Perjalanan Karier";
-}
-
-#pendidikan h2::before {
-    content: "05 / Pendidikan";
-}
-
-#kontak h2::before {
-    content: "06 / Mari Terhubung";
+    line-height: 1.12;
 }
 
 .beranda {
-    position: relative;
     display: flex;
-    min-height: 100svh;
+    min-height: min(840px, 100svh);
     align-items: center;
-    overflow: hidden;
-    padding: 7.25rem 0 clamp(4.5rem, 9vw, 7rem);
-    background:
-        radial-gradient(ellipse at 70% 47%, rgba(24, 173, 91, 0.17), transparent 31rem),
-        radial-gradient(ellipse at 14% 15%, rgba(24, 85, 54, 0.2), transparent 30rem),
-        linear-gradient(120deg, rgba(5, 15, 12, 0.34), rgba(7, 20, 13, 0.2));
-}
-
-.beranda::before,
-.beranda::after {
-    position: absolute;
-    content: "";
-    pointer-events: none;
-}
-
-.beranda::before {
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(210, 255, 227, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(210, 255, 227, 0.022) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: linear-gradient(110deg, transparent 5%, #000 100%);
-}
-
-.beranda::after {
-    right: 5%;
-    bottom: -48%;
-    width: 70vw;
-    height: 70vw;
-    border: 1px solid rgba(125, 255, 178, 0.12);
-    border-radius: 50%;
-    box-shadow: 0 0 0 50px rgba(125, 255, 178, 0.018), 0 0 0 100px rgba(125, 255, 178, 0.012);
+    padding: 8.5rem 0 4.5rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .beranda-konten {
-    position: relative;
-    z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.65fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.65fr);
     grid-template-areas:
         "eyebrow portrait"
         "title portrait"
         "subtitle portrait"
         "intro portrait"
-        "action portrait";
+        "action portrait"
+        "metrics metrics";
     align-content: center;
     align-items: center;
     justify-items: start;
-    column-gap: clamp(2.5rem, 8vw, 7rem);
-    row-gap: 0.7rem;
-    padding-right: 0;
+    column-gap: clamp(2rem, 8vw, 7rem);
+    row-gap: 0.65rem;
 }
 
 .eyebrow {
     grid-area: eyebrow;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
     color: var(--accent);
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.26em;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
 }
 
 .foto-carousel {
     grid-area: portrait;
-    width: min(100%, 300px);
+    width: min(100%, 310px);
     justify-self: end;
 }
 
 .foto-carousel-viewport {
-    position: relative;
-    height: 330px;
+    height: 345px;
     overflow: hidden;
-    border: 1px solid rgba(164, 255, 196, 0.7);
-    border-radius: 2px;
-    background: radial-gradient(ellipse at 50% 35%, rgba(41, 120, 75, 0.3), rgba(9, 25, 17, 0.2) 65%);
-    box-shadow: 0 0 38px rgba(66, 226, 129, 0.18), 18px 18px 0 rgba(125, 255, 178, 0.05);
+    background: transparent;
     touch-action: pan-y;
 }
 
@@ -280,46 +204,33 @@ h2::before {
     display: flex;
     width: 100%;
     height: 100%;
-    transition: transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1);
-    will-change: transform;
+    transition: transform 360ms ease;
 }
 
 .foto-carousel-slide {
-    position: relative;
     display: grid;
     width: 100%;
     height: 100%;
     flex: 0 0 100%;
     place-items: center;
-    padding: 0.65rem;
-}
-
-.foto-carousel-slide::after {
-    position: absolute;
-    z-index: 1;
-    inset: 10px;
-    border: 1px solid rgba(218, 255, 230, 0.22);
-    content: "";
-    pointer-events: none;
+    padding: 0.75rem;
 }
 
 .foto-profil {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 1px;
     object-fit: contain;
     object-position: center;
-    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.38));
 }
 
 .foto-carousel-controls {
     display: flex;
-    min-height: 42px;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
     gap: 0.8rem;
-    margin-top: 0.55rem;
+    margin-top: 0.45rem;
 }
 
 .foto-carousel-arrow,
@@ -327,16 +238,16 @@ h2::before {
     display: grid;
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid rgba(125, 255, 178, 0.35);
+    border: 1px solid var(--line);
     color: var(--accent);
-    background: rgba(9, 25, 17, 0.82);
+    background: var(--surface);
     cursor: pointer;
-    transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 
 .foto-carousel-arrow {
-    width: 34px;
-    height: 34px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     font: inherit;
     line-height: 1;
@@ -345,12 +256,8 @@ h2::before {
 .foto-carousel-arrow:hover,
 .foto-carousel-arrow:focus-visible {
     border-color: var(--accent);
-    color: #07110e;
+    color: #fff;
     background: var(--accent);
-}
-
-.foto-carousel-arrow:active {
-    transform: scale(0.94);
 }
 
 .foto-carousel-dots {
@@ -360,8 +267,8 @@ h2::before {
 }
 
 .foto-carousel-dot {
-    width: 9px;
-    height: 9px;
+    width: 12px;
+    height: 12px;
     padding: 0;
     border-radius: 50%;
 }
@@ -369,45 +276,42 @@ h2::before {
 .foto-carousel-dot.is-active {
     border-color: var(--accent);
     background: var(--accent);
-    box-shadow: 0 0 10px rgba(125, 255, 178, 0.5);
 }
 
 .foto-carousel-count {
     color: var(--muted);
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.08em;
 }
 
 .beranda h1 {
     grid-area: title;
     max-width: 720px;
-    color: #f0f7f2;
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    font-weight: 800;
-    letter-spacing: -0.075em;
-    line-height: 1.04;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5.4rem);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.02;
 }
 
 .beranda h1 span {
     color: var(--accent);
-    text-shadow: 0 0 32px rgba(125, 255, 178, 0.16);
 }
 
 .beranda h3 {
     grid-area: subtitle;
-    margin-top: 0.45rem;
-    color: #d9e7de;
+    margin-top: 0.4rem;
+    color: var(--muted);
     font-size: 1rem;
-    font-weight: 650;
-    letter-spacing: 0.015em;
+    font-weight: 600;
 }
 
 .beranda p:not(.eyebrow) {
     grid-area: intro;
     max-width: 550px;
-    margin: 0.35rem 0;
-    color: #aebfb4;
+    margin: 0.3rem 0;
+    color: var(--muted);
     font-size: clamp(1rem, 1.6vw, 1.12rem);
     line-height: 1.8;
 }
@@ -417,47 +321,86 @@ h2::before {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.8rem;
-    margin-top: 0.75rem;
+    gap: 0.75rem;
+    margin-top: 0.65rem;
 }
 
 .btn {
     display: inline-flex;
-    min-height: 46px;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.72rem 1.15rem;
+    padding: 0.7rem 1.15rem;
     border: 1px solid var(--accent);
-    border-radius: 1px;
-    color: #07110e;
+    border-radius: 3px;
+    color: #fff;
     background: var(--accent);
-    font-size: 0.88rem;
-    font-weight: 800;
+    font-size: 0.9rem;
+    font-weight: 700;
     text-decoration: none;
-    transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    transition: background 180ms ease, color 180ms ease;
 }
 
 .btn:hover {
-    transform: translateY(-2px);
-    background: #a1ffc5;
+    background: var(--accent-dark);
 }
 
 .btn-sekunder {
-    color: #d4e4da;
-    border-color: rgba(212, 228, 218, 0.4);
+    color: var(--accent);
     background: transparent;
 }
 
 .btn-sekunder:hover {
-    color: #07110e;
-    border-color: var(--accent);
+    color: #fff;
+}
+
+.hero-metrik {
+    grid-area: metrics;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(2.4rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.metrik-item {
+    display: flex;
+    min-height: 102px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.9rem 1.5rem;
+}
+
+.metrik-item + .metrik-item {
+    border-left: 1px solid var(--line);
+}
+
+.metrik-angka {
+    color: var(--accent);
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+
+.metrik-angka small {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.metrik-label {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.83rem;
 }
 
 .tentang-konten {
     max-width: 850px;
     color: var(--muted);
-    font-size: 1.05rem;
+    font-size: 1.06rem;
     line-height: 1.95;
 }
 
@@ -472,14 +415,12 @@ h2::before {
 .pengalaman-item,
 .pendidikan-item {
     border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(9, 25, 17, 0.84);
-    backdrop-filter: blur(12px);
+    background: var(--surface);
 }
 
 .keahlian-card {
     padding: 1.5rem;
-    border-top: 1px solid rgba(125, 255, 178, 0.6);
+    border-top: 2px solid var(--accent);
 }
 
 .keahlian-card h3,
@@ -487,10 +428,11 @@ h2::before {
 .pengalaman-item h3,
 .pendidikan-item h3 {
     color: var(--ink);
-    font-size: 1.08rem;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    line-height: 1.45;
+    font-family: var(--serif);
+    font-size: 1.28rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
 }
 
 .keahlian-card h3 {
@@ -520,37 +462,74 @@ h2::before {
 #proyek .container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
     gap: 1rem;
 }
 
-#proyek h2 {
+#proyek h2,
+.proyek-filter {
     grid-column: 1 / -1;
-    margin-bottom: 0.75rem;
+}
+
+#proyek h2 {
+    margin-bottom: 0.2rem;
+}
+
+.proyek-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.filter-button {
+    min-height: 42px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--muted);
+    background: var(--surface);
+    font: inherit;
+    font-size: 0.87rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent);
 }
 
 .proyek-card {
     display: flex;
+    min-width: 0;
     flex-direction: column;
     align-items: flex-start;
-    margin: 0;
-    padding: 1.55rem;
-    transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    overflow: hidden;
+    padding: 1.25rem;
+    transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.proyek-card[hidden] {
+    display: none;
 }
 
 .proyek-cover {
     display: block;
-    width: calc(100% + 3.1rem);
+    width: 100%;
     aspect-ratio: 1.85;
-    margin: -1.55rem -1.55rem 1.2rem;
-    border-bottom: 1px solid var(--line);
-    border-radius: 7px 7px 0 0;
+    margin-bottom: 1rem;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
     object-fit: cover;
 }
 
 .proyek-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(125, 255, 178, 0.68);
-    background: var(--surface-raised);
+    transform: translateY(-2px);
+    border-color: rgba(27, 94, 67, 0.48);
 }
 
 .proyek-card h3 {
@@ -558,7 +537,6 @@ h2::before {
     align-items: flex-start;
     gap: 0.55rem;
     color: var(--accent);
-    font-size: 1.12rem;
 }
 
 .ikon-proyek {
@@ -583,23 +561,13 @@ h2::before {
 .proyek-tags span {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
     padding: 0.22rem 0.55rem;
-    border: 1px solid rgba(125, 255, 178, 0.25);
-    border-radius: 999px;
-    color: #c7d7cd;
-    background: rgba(125, 255, 178, 0.06);
-    font-size: 0.73rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: var(--surface-soft);
+    font-size: 0.76rem;
     font-weight: 600;
     line-height: 1.5;
-}
-
-.proyek-tags span::before {
-    width: 0.35rem;
-    height: 0.35rem;
-    border-radius: 50%;
-    background: var(--accent);
-    content: "";
 }
 
 .proyek-card p {
@@ -611,41 +579,44 @@ h2::before {
 .link-proyek {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.45rem;
     margin-top: auto;
-    padding-top: 1rem;
+    padding-top: 1.1rem;
     color: var(--accent);
     font-size: 0.9rem;
-    font-weight: 750;
+    font-weight: 700;
     text-decoration: none;
 }
 
 .link-proyek:hover {
-    color: #b0ffcd;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-#pengalaman .container {
+.tautan-catatan {
+    color: var(--muted);
+    font-size: 0.77rem;
+    font-weight: 500;
+}
+
+#pengalaman .container,
+#pendidikan .container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
 }
 
-#pengalaman h2 {
+#pengalaman h2,
+#pendidikan h2 {
     grid-column: 1 / -1;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.2rem;
 }
 
 .pengalaman-item,
 .pendidikan-item {
     margin: 0;
     padding: 1.5rem;
-}
-
-.pengalaman-item:hover,
-.pendidikan-item:hover {
-    border-color: rgba(125, 255, 178, 0.55);
 }
 
 .instansi {
@@ -655,27 +626,20 @@ h2::before {
     margin: 0.45rem 0 0.7rem;
     color: var(--accent);
     font-size: 0.9rem;
-    font-weight: 650;
+    font-weight: 600;
 }
 
 .pengalaman-item ul {
     margin-top: 0.6rem;
 }
 
-#pendidikan .container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-#pendidikan h2 {
-    grid-column: 1 / -1;
-    margin-bottom: 0.75rem;
-}
-
 .pendidikan-item p {
     color: var(--muted);
     line-height: 1.7;
+}
+
+.pendidikan-item p strong {
+    color: var(--ink);
 }
 
 .kontak-konten {
@@ -692,10 +656,8 @@ h2::before {
     gap: 0.3rem;
     padding: 0.9rem 1rem;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    background: var(--surface);
     color: var(--muted);
-    background: rgba(9, 25, 17, 0.84);
-    backdrop-filter: blur(12px);
 }
 
 .kontak-konten p strong {
@@ -711,6 +673,31 @@ h2::before {
 .kontak-konten a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+.site-footer {
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    background: var(--canvas);
+    font-size: 0.86rem;
+}
+
+.site-footer .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
 }
 
 .ikon-kartu,
@@ -767,8 +754,11 @@ h2::before {
     }
 
     .nav-links {
-        justify-content: center;
-        gap: 0.25rem 0.7rem;
+        gap: 0.15rem 0.65rem;
+    }
+
+    .nav-links a {
+        font-size: 0.78rem;
     }
 
     .keahlian-grid {
@@ -776,44 +766,71 @@ h2::before {
     }
 }
 
-@media (max-width: 760px) {
-    .navbar {
-        position: fixed;
-        min-height: 0;
-        padding: 0.8rem 0;
-    }
-
-    .beranda {
-        min-height: 100svh;
-        padding-top: 7rem;
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 76px;
     }
 
     .navbar .container {
-        width: min(94%, 680px);
-        min-height: 0;
-        gap: 0.6rem;
+        min-height: 68px;
+    }
+
+    .nav-toggle {
+        display: flex;
+        margin-left: auto;
     }
 
     .nav-links {
-        gap: 0.15rem 0.55rem;
+        position: absolute;
+        top: calc(100% - 1px);
+        right: 4%;
+        left: 4%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.45rem 1rem;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        box-shadow: 0 8px 18px rgba(24, 32, 28, 0.08);
+    }
+
+    .nav-links.is-open {
+        display: flex;
     }
 
     .nav-links a {
-        padding: 0.3rem 0.1rem;
-        font-size: 0.58rem;
-        letter-spacing: 0.08em;
+        min-height: 44px;
+        padding: 0.65rem 0.2rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.92rem;
+    }
+
+    .nav-links li:last-child a {
+        border-bottom: 0;
+    }
+
+    .beranda {
+        min-height: auto;
+        padding-top: 7.5rem;
+    }
+
+    .beranda-konten {
+        grid-template-columns: minmax(0, 1fr) minmax(200px, 0.7fr);
+        column-gap: 2rem;
     }
 
     .foto-carousel {
-        width: min(100%, 260px);
+        width: min(100%, 270px);
     }
 
     .foto-carousel-viewport {
-        height: 285px;
+        height: 300px;
     }
 
-    .keahlian-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .metrik-item {
+        padding-right: 1rem;
+        padding-left: 1rem;
     }
 }
 
@@ -826,18 +843,8 @@ h2::before {
         padding: 3.8rem 0;
     }
 
-    .nav-links {
-        gap: 0.1rem 0.4rem;
-    }
-
-    .nav-links a {
-        padding: 0.25rem 0.05rem;
-        font-size: 0.52rem;
-        letter-spacing: 0.05em;
-    }
-
     .beranda {
-        padding: 7.5rem 0 4.2rem;
+        padding: 6.8rem 0 3.8rem;
     }
 
     .beranda-konten {
@@ -848,42 +855,51 @@ h2::before {
             "title"
             "subtitle"
             "intro"
-            "action";
+            "action"
+            "metrics";
         justify-items: center;
-        row-gap: 0.7rem;
-        padding-right: 0;
+        row-gap: 0.65rem;
         text-align: center;
     }
 
     .foto-carousel {
-        width: min(100%, 220px);
+        width: min(100%, 235px);
         justify-self: center;
-        margin-bottom: 0.7rem;
+        margin-bottom: 0.5rem;
     }
 
     .foto-carousel-viewport {
-        height: 245px;
-    }
-
-    .eyebrow {
-        font-size: 0.7rem;
+        height: 260px;
     }
 
     .beranda h1 {
-        font-size: clamp(2.5rem, 11vw, 3.4rem);
-        line-height: 1.05;
+        font-size: clamp(2.65rem, 11vw, 3.6rem);
     }
 
     .beranda h3 {
-        font-size: 0.88rem;
-    }
-
-    .beranda p:not(.eyebrow) {
-        font-size: 0.98rem;
+        font-size: 0.94rem;
     }
 
     .beranda-aksi {
         justify-content: center;
+    }
+
+    .hero-metrik {
+        margin-top: 1.6rem;
+    }
+
+    .metrik-item {
+        min-height: 94px;
+        padding: 0.65rem 0.5rem;
+    }
+
+    .metrik-angka {
+        font-size: clamp(1.35rem, 6vw, 1.8rem);
+    }
+
+    .metrik-label {
+        font-size: 0.72rem;
+        line-height: 1.35;
     }
 
     .keahlian-grid,
@@ -895,21 +911,34 @@ h2::before {
     }
 
     #proyek h2,
+    .proyek-filter,
     #pengalaman h2,
     #pendidikan h2 {
-        grid-column: auto;
+        grid-column: 1;
+    }
+
+    .proyek-filter {
+        align-items: stretch;
+    }
+
+    .filter-button {
+        min-height: 44px;
     }
 
     .keahlian-card,
     .proyek-card,
     .pengalaman-item,
     .pendidikan-item {
-        padding: 1.25rem;
+        padding: 1.2rem;
     }
 
     .proyek-cover {
-        width: calc(100% + 2.5rem);
-        margin: -1.25rem -1.25rem 1.1rem;
+        aspect-ratio: 1.7;
+    }
+
+    .site-footer .container {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
